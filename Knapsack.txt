@@ -1,0 +1,79 @@
+import java.util.*;
+
+class Item {
+    int profit;
+    int weight;
+
+    Item(int profit, int weight) {
+        this.profit = profit;
+        this.weight = weight;
+    }
+}
+
+public class Knap {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
+
+        Item[] items = new Item[n];
+
+        
+        for (int i = 0; i < n; i++) {
+
+            System.out.print("Enter profit and weight of item " + (i + 1) + ": ");
+
+            int profit = sc.nextInt();
+            int weight = sc.nextInt();
+
+            items[i] = new Item(profit, weight);
+        }
+
+        System.out.print("Enter knapsack capacity: ");
+        int capacity = sc.nextInt();
+
+        
+        Arrays.sort(items, (a, b) ->
+            Double.compare(
+                (double) b.profit / b.weight,
+                (double) a.profit / a.weight
+            )
+        );
+
+        double totalProfit = 0.0;
+
+        
+        for (int i = 0; i < n; i++) {
+
+            if (capacity == 0) {
+                break;
+            }
+
+            
+            if (items[i].weight <= capacity) {
+
+                totalProfit += items[i].profit;
+                capacity -= items[i].weight;
+
+            }
+
+            
+            else {
+
+                double fraction =
+                    (double) capacity / items[i].weight;
+
+                totalProfit += items[i].profit * fraction;
+
+                capacity = 0;
+            }
+        }
+
+        System.out.println("Maximum Profit: " + totalProfit);
+
+        sc.close();
+    }
+}
